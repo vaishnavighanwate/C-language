@@ -27,7 +27,7 @@ void save_Records(ST **ptr);
 void load_Records(ST **ptr);
 void exit_Program(ST **ptr);
 
-// Input functions
+
 void read_name(char *name);
 int read_int(void);
 int compare_name(const char *a, const char *b);
@@ -105,8 +105,6 @@ int main()
 
     return 0;
 }
-
-// Read one character
 char read_choice(void)
 {
     char ch;
@@ -120,8 +118,6 @@ char read_choice(void)
     return ch;
 }
 
-
-// Compare two names without considering uppercase/lowercase
 int compare_name(const char *a, const char *b)
 {
     char c1, c2;
@@ -146,8 +142,6 @@ int compare_name(const char *a, const char *b)
 
     return (unsigned char)*a - (unsigned char)*b;
 }
-
-// Read integer
 int read_int(void)
 {
     int n;
@@ -164,8 +158,6 @@ int read_int(void)
         printf("Invalid input! Enter a number: ");
     }
 }
-
-// Read percentage
 float read_float(void)
 {
     float n;
@@ -182,8 +174,6 @@ float read_float(void)
         printf("Invalid input! Enter a number: ");
     }
 }
-
-// Read student name (spaces are allowed)
 void read_name(char *name)
 {
     char line[200];
@@ -197,7 +187,6 @@ void read_name(char *name)
             return;
         }
 
-        // Remove remaining characters if input is longer than the buffer
         if(strchr(line, '\n') == NULL && !feof(stdin))
         {
             int ch;
@@ -208,7 +197,7 @@ void read_name(char *name)
 
         line[strcspn(line, "\r\n")] = '\0';
 
-        // Remove spaces and tabs from the beginning and end
+        
         start = 0;
         while(line[start] == ' ' || line[start] == '\t')
             start++;
@@ -231,15 +220,12 @@ void read_name(char *name)
         printf("Invalid name! Enter a name (maximum 49 characters): ");
     }
 }
-
-// Pause screen
 void pause_screen(void)
 {
     printf("\nPress Enter to continue...");
     getchar();
 }
 
-// Add student record
 void add_studentRecord(ST **ptr)
 {
     ST *temp, *last;
@@ -312,7 +298,6 @@ void add_studentRecord(ST **ptr)
 
 }
 
-// Delete menu
 void delete_studentRecord(ST **ptr)
 {
     int n;
@@ -357,7 +342,6 @@ void delete_studentRecord(ST **ptr)
     }
 }
 
-// Delete by roll number
 void delete_by_roll(ST **ptr, int n)
 {
     ST *temp = *ptr, *prv = NULL;
@@ -437,7 +421,6 @@ void delete_by_name(ST **ptr, char *n)
     printf("\nStudent Name not found!\n");
 }
 
-// Modify menu
 void modify_studentRecord(ST **ptr)
 {
     ST *temp = *ptr;
@@ -767,7 +750,6 @@ void save_Records(ST **ptr)
     printf("\nRecords saved successfully!\n");
 }
 
-// Load records
 void load_Records(ST **ptr)
 {
     FILE *fp;
